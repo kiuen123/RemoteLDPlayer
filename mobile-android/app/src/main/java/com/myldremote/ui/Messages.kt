@@ -4,6 +4,9 @@ import android.content.res.Resources
 import com.myldremote.R
 import com.myldremote.domain.ApiException
 import com.myldremote.domain.ErrorCodes
+import com.myldremote.domain.UpdateException
+import com.myldremote.domain.UpdateProblem
+import java.io.IOException
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -44,6 +47,19 @@ fun Resources.errorText(error: Throwable): String = when {
     error is ApiException -> codeText(error.code)
     else -> getString(R.string.error_unknown)
 }
+
+/** What went wrong with an update of the app; GitHub is asked here, not the host. */
+fun Resources.updateErrorText(error: Exception): String = getString(
+    when ((error as? UpdateException)?.problem) {
+        UpdateProblem.BAD_ADDRESS -> R.string.update_error_address
+        UpdateProblem.BUSY -> R.string.update_error_busy
+        UpdateProblem.GITHUB_ERROR -> R.string.update_error_github
+        UpdateProblem.NO_CHECKSUM -> R.string.update_error_no_checksum
+        UpdateProblem.WRONG_CHECKSUM -> R.string.update_error_wrong_checksum
+        UpdateProblem.NOT_OURS -> R.string.update_error_not_ours
+        null -> if (error is IOException) R.string.update_error_network else R.string.error_unknown
+    },
+)
 
 /** Vietnamese style, with at most one decimal: 23,8 and 1.850. */
 fun formatNumber(value: Double): String =

@@ -12,6 +12,34 @@ data class AppRelease(
     val pageUrl: String,
 )
 
+/** Why an update could not go on. The UI turns it into words. */
+enum class UpdateProblem { BAD_ADDRESS, BUSY, GITHUB_ERROR, NO_CHECKSUM, WRONG_CHECKSUM, NOT_OURS }
+
+class UpdateException(val problem: UpdateProblem, detail: String = "") : Exception("$problem $detail".trim())
+
+/** What Android compares when one APK replaces another. */
+data class ApkIdentity(val packageName: String, val versionCode: Long, val signers: Set<String>)
+
+/** True when this APK is a newer build of the [installed] app, signed with the same key. */
+fun ApkIdentity.canReplace(installed: ApkIdentity): Boolean =
+    packageName == installed.packageName &&
+        versionCode > installed.versionCode &&
+        installed.signers.isNotEmpty() &&
+        signers.containsAll(installed.signers)
+
+/** Release notes without the Markdown marks, which the dialog does not draw. */
+fun plainNotes(markdown: String): String = markdown.lineSequence()
+    .map { line ->
+        line.replace(HEADING, "")
+            .replace(BULLET, "$1• ")
+            .replace(LINK, "$1")
+            .replace("**", "")
+            .replace("`", "")
+            .trimEnd()
+    }
+    .joinToString("\n")
+    .trim()
+
 /** Strips a leading "v" and compares numeric dot-separated segments. */
 fun compareVersions(a: String, b: String): Int {
     val pa = versionParts(a)
@@ -56,3 +84,6 @@ fun isAllowedDownloadUrl(url: String): Boolean {
 }
 
 private val SHA256_LINE = Regex("""^([0-9a-fA-F]{64})\s+\*?(.+)$""")
+private val HEADING = Regex("""^#{1,6}\s+""")
+private val BULLET = Regex("""^(\s*)[-*]\s+""")
+private val LINK = Regex("""\[([^\]]+)]\([^)]+\)""")

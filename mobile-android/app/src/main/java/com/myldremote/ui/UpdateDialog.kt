@@ -10,12 +10,15 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.myldremote.R
 import com.myldremote.domain.AppRelease
+import com.myldremote.domain.plainNotes
 import com.myldremote.ui.theme.ButtonLook
 import com.myldremote.ui.theme.LdrButton
 import com.myldremote.ui.theme.LdrColors
@@ -26,30 +29,23 @@ import java.io.File
 
 sealed interface UpdateDialogState {
     data object Checking : UpdateDialogState
-    data class UpToDate(val currentVersion: String) : UpdateDialogState
-    data class CheckFailed(val message: String) : UpdateDialogState
+    data object UpToDate : UpdateDialogState
+    data class CheckFailed(val error: Exception) : UpdateDialogState
     data class Available(
         val release: AppRelease,
-        val currentVersion: String,
         val downloading: Boolean = false,
-        val progress: Int = -1,
         val downloadedApk: File? = null,
         val needsInstallPermission: Boolean = false,
-        val error: String? = null,
+        val error: Exception? = null,
     ) : UpdateDialogState
 }
 
 @Composable
-fun UpdateDialog(
-    state: UpdateDialogState,
-    onDownloadAndInstall: (AppRelease) -> Unit,
-    onInstallReady: (File) -> Unit,
-    onOpenInstallSettings: () -> Unit,
-    onDismiss: () -> Unit,
-) {
-    Dialog(onDismissRequest = {
-        if (state !is UpdateDialogState.Available || !state.downloading) onDismiss()
-    }) {
+fun UpdateDialog(flow: UpdateFlow, currentVersion: String, onOpenInstallSettings: () -> Unit) {
+    val state = flow.state ?: return
+    val resources = LocalResources.current
+    // A tap beside the dialog must not stop a download; its button does.
+    Dialog(onDismissRequest = { if ((state as? UpdateDialogState.Available)?.downloading != true) flow.dismiss() }) {
         Column(
             modifier = Modifier
                 .background(LdrColors.n1, PanelShape)
@@ -58,108 +54,90 @@ fun UpdateDialog(
         ) {
             when (state) {
                 UpdateDialogState.Checking -> {
-                    Text(stringResource(R.string.update_title), style = LdrType.Title, color = LdrColors.n3)
-                    Text(stringResource(R.string.update_checking), style = LdrType.Body, color = LdrColors.n3)
-                    Text(stringResource(R.string.update_source_note), style = LdrType.Micro, color = LdrColors.n3)
+                    Title(stringResource(R.string.update_title))
+                    Body(stringResource(R.string.update_checking))
+                    LdrButton(stringResource(R.string.action_cancel), flow::dismiss)
                 }
 
-                is UpdateDialogState.UpToDate -> {
-                    Text(stringResource(R.string.update_title), style = LdrType.Title, color = LdrColors.n3)
-                    Text(
-                        stringResource(R.string.update_latest, state.currentVersion),
-                        style = LdrType.Body,
-                        color = LdrColors.n3,
-                    )
-                    Text(stringResource(R.string.update_source_note), style = LdrType.Micro, color = LdrColors.n3)
-                    LdrButton(stringResource(R.string.action_close), onDismiss, look = ButtonLook.PRIMARY)
+                UpdateDialogState.UpToDate -> {
+                    Title(stringResource(R.string.update_title))
+                    Body(stringResource(R.string.update_latest, currentVersion))
+                    LdrButton(stringResource(R.string.action_close), flow::dismiss, look = ButtonLook.PRIMARY)
                 }
 
                 is UpdateDialogState.CheckFailed -> {
-                    Text(stringResource(R.string.update_title), style = LdrType.Title, color = LdrColors.n3)
-                    LdrMessage(stringResource(R.string.update_check_failed, state.message))
-                    Text(stringResource(R.string.update_source_note), style = LdrType.Micro, color = LdrColors.n3)
-                    LdrButton(stringResource(R.string.action_close), onDismiss)
+                    Title(stringResource(R.string.update_title))
+                    LdrMessage(stringResource(R.string.update_check_failed, resources.updateErrorText(state.error)))
+                    LdrButton(stringResource(R.string.action_close), flow::dismiss)
                 }
 
                 is UpdateDialogState.Available -> {
-                    Text(
-                        stringResource(R.string.update_available_title, state.release.version),
-                        style = LdrType.Title,
-                        color = LdrColors.n3,
-                    )
-                    Text(
-                        stringResource(R.string.update_available_body, state.currentVersion),
-                        style = LdrType.Body,
-                        color = LdrColors.n3,
-                    )
-                    if (state.release.notes.isNotBlank()) {
-                        Column(
-                            modifier = Modifier
-                                .heightIn(max = 220.dp)
-                                .verticalScroll(rememberScrollState()),
-                        ) {
-                            Text(state.release.notes, style = LdrType.Micro, color = LdrColors.n3)
+                    Title(stringResource(R.string.update_available_title, state.release.version))
+                    // Only this part scrolls, so the buttons stay on a screen that lies on its side.
+                    Column(
+                        modifier = Modifier
+                            .weight(1f, fill = false)
+                            .heightIn(max = 280.dp)
+                            .verticalScroll(rememberScrollState()),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        state.error?.let {
+                            LdrMessage(stringResource(R.string.update_download_failed, resources.updateErrorText(it)))
                         }
+                        if (state.needsInstallPermission) Body(stringResource(R.string.update_permission_note))
+                        Body(stringResource(R.string.update_available_body, currentVersion))
+                        val notes = remember(state.release) { plainNotes(state.release.notes) }
+                        if (notes.isNotEmpty()) Text(notes, style = LdrType.Micro, color = LdrColors.n3)
+                        Text(stringResource(R.string.update_source_note), style = LdrType.Micro, color = LdrColors.n3)
                     }
                     if (state.downloading) {
-                        val text = if (state.progress >= 0) {
-                            stringResource(R.string.update_downloading_percent, state.progress)
+                        val text = if (flow.progress >= 0) {
+                            stringResource(R.string.update_downloading_percent, flow.progress)
                         } else {
                             stringResource(R.string.update_downloading)
                         }
                         Text(text, style = LdrType.BodyBold, color = LdrColors.a3)
                     }
-                    if (state.needsInstallPermission) {
-                        Text(
-                            stringResource(R.string.update_permission_note),
-                            style = LdrType.Body,
-                            color = LdrColors.n3,
-                        )
-                    }
-                    state.error?.let { LdrMessage(it) }
-                    Text(stringResource(R.string.update_source_note), style = LdrType.Micro, color = LdrColors.n3)
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        LdrButton(
-                            stringResource(R.string.update_later),
-                            onDismiss,
-                            enabled = !state.downloading,
-                        )
-                        when {
-                            state.needsInstallPermission && state.downloadedApk != null -> {
-                                LdrButton(
-                                    stringResource(R.string.update_open_settings),
-                                    onOpenInstallSettings,
-                                    look = ButtonLook.PRIMARY,
-                                )
-                                LdrButton(
-                                    stringResource(R.string.update_install_now),
-                                    { onInstallReady(state.downloadedApk) },
-                                )
-                            }
-
-                            state.downloadedApk != null && !state.downloading -> {
-                                LdrButton(
-                                    stringResource(R.string.update_install_now),
-                                    { onInstallReady(state.downloadedApk) },
-                                    look = ButtonLook.PRIMARY,
-                                )
-                            }
-
-                            else -> {
-                                LdrButton(
-                                    stringResource(R.string.update_download_install),
-                                    { onDownloadAndInstall(state.release) },
-                                    look = ButtonLook.PRIMARY,
-                                    enabled = !state.downloading,
-                                )
-                            }
-                        }
-                    }
+                    Buttons(state, flow, onOpenInstallSettings)
                 }
             }
         }
     }
 }
+
+@Composable
+private fun Buttons(state: UpdateDialogState.Available, flow: UpdateFlow, onOpenInstallSettings: () -> Unit) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        if (state.downloading) {
+            LdrButton(stringResource(R.string.action_cancel), flow::dismiss)
+            return@FlowRow
+        }
+        LdrButton(stringResource(R.string.update_later), flow::dismiss)
+        val apk = state.downloadedApk
+        if (apk == null) {
+            LdrButton(
+                stringResource(R.string.update_download_install),
+                { flow.download(state.release) },
+                look = ButtonLook.PRIMARY,
+            )
+            return@FlowRow
+        }
+        if (state.needsInstallPermission) {
+            LdrButton(stringResource(R.string.update_open_settings), onOpenInstallSettings, look = ButtonLook.PRIMARY)
+        }
+        LdrButton(
+            stringResource(R.string.update_install_now),
+            { flow.install(state.release, apk) },
+            look = if (state.needsInstallPermission) ButtonLook.NORMAL else ButtonLook.PRIMARY,
+        )
+    }
+}
+
+@Composable
+private fun Title(text: String) = Text(text, style = LdrType.Title, color = LdrColors.n3)
+
+@Composable
+private fun Body(text: String) = Text(text, style = LdrType.Body, color = LdrColors.n3)

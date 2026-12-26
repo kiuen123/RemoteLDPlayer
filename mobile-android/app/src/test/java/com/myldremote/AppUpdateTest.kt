@@ -1,10 +1,13 @@
 package com.myldremote
 
 import com.myldremote.data.AppUpdater
+import com.myldremote.domain.ApkIdentity
+import com.myldremote.domain.canReplace
 import com.myldremote.domain.compareVersions
 import com.myldremote.domain.isAllowedDownloadUrl
 import com.myldremote.domain.isNewerVersion
 import com.myldremote.domain.parseSha256ForAsset
+import com.myldremote.domain.plainNotes
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -99,5 +102,24 @@ class AppUpdateTest {
                 "0.0.1",
             ),
         )
+    }
+
+    @Test
+    fun notesLoseTheirMarkdown() {
+        assertEquals(
+            "Có gì mới\n• Đổi app.apk\n  • Xem trang này",
+            plainNotes("## Có gì mới\n- **Đổi** `app.apk`\n  * Xem [trang này](https://github.com)\n"),
+        )
+    }
+
+    @Test
+    fun onlyANewerBuildOfThisAppWithTheSameKeyCanReplaceIt() {
+        val installed = ApkIdentity("com.myldremote", 2, setOf("ours"))
+        assertTrue(ApkIdentity("com.myldremote", 3, setOf("ours")).canReplace(installed))
+        assertTrue(ApkIdentity("com.myldremote", 3, setOf("newer", "ours")).canReplace(installed))
+        assertFalse(ApkIdentity("com.other", 3, setOf("ours")).canReplace(installed))
+        assertFalse(ApkIdentity("com.myldremote", 2, setOf("ours")).canReplace(installed))
+        assertFalse(ApkIdentity("com.myldremote", 3, setOf("theirs")).canReplace(installed))
+        assertFalse(ApkIdentity("com.myldremote", 3, emptySet()).canReplace(installed.copy(signers = emptySet())))
     }
 }
