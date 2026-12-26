@@ -1,0 +1,27 @@
+{
+    "operations": [
+        {
+            "timing": 0,
+            "operationId": "PutScancode",
+            "code": 17,
+            "down": true
+        },
+        {
+            "timing": 120,
+            "operationId": "PutScancode",
+            "code": 17,
+            "down": false
+        }
+    ],
+    "recordInfo": {
+        "loopType": 2,
+        "loopTimes": 1,
+        "circleDuration": 1500,
+        "loopInterval": 0,
+        "loopDuration": 0,
+        "accelerateTimes": 1,
+        "recordName": "short",
+        "resolutionWidth": 1280,
+        "resolutionHeight": 720
+    }
+}

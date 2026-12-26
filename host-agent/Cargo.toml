@@ -1,0 +1,13 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+# Restoring window sizes and releasing input happens in Drop, so panics must unwind.
+[profile.release]
+lto = "thin"
+
+# Argon2 takes over a second without optimisation, on every login of a debug build.
+[profile.dev.package.argon2]
+opt-level = 3
+[profile.dev.package.blake2]
+opt-level = 3

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Behind the app while it starts: the page colour (n-2) of the web client. -->
+    <color name="window">#E8EDF2</color>
+</resources>

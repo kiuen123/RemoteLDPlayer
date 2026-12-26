@@ -1,0 +1,253 @@
+{
+ "valid": [
+  {
+   "name": "touch_down",
+   "dir": "up",
+   "hex": "100000013e8000003f000000ffff",
+   "fields": {
+    "type": "touch",
+    "act": 0,
+    "pointer_id": 1,
+    "x": 0.25,
+    "y": 0.5,
+    "pressure": 65535
+   }
+  },
+  {
+   "name": "scroll_up",
+   "dir": "up",
+   "hex": "11003f0000003f00000000000078",
+   "fields": {
+    "type": "scroll",
+    "x": 0.5,
+    "y": 0.5,
+    "dx": 0,
+    "dy": 120
+   }
+  },
+  {
+   "name": "key_w_down",
+   "dir": "up",
+   "hex": "12000011",
+   "fields": {
+    "type": "key",
+    "act": 0,
+    "scancode": 17
+   }
+  },
+  {
+   "name": "key_right_up",
+   "dir": "up",
+   "hex": "1201e04d",
+   "fields": {
+    "type": "key",
+    "act": 1,
+    "scancode": 57421
+   }
+  },
+  {
+   "name": "text",
+   "dir": "up",
+   "hex": "13000958696e206368c3a06f",
+   "fields": {
+    "type": "text",
+    "text": "Xin chào"
+   }
+  },
+  {
+   "name": "quality",
+   "dir": "up",
+   "hex": "140200",
+   "fields": {
+    "type": "quality",
+    "preset": 2,
+    "encoder": 0
+   }
+  },
+  {
+   "name": "hello",
+   "dir": "up",
+   "hex": "150001010100050002d0",
+   "fields": {
+    "type": "hello",
+    "proto": 1,
+    "mode": 1,
+    "preset": 1,
+    "encoder": 0,
+    "view_w": 1280,
+    "view_h": 720
+   }
+  },
+  {
+   "name": "keyframe_request",
+   "dir": "up",
+   "hex": "16",
+   "fields": {
+    "type": "keyframe_request"
+   }
+  },
+  {
+   "name": "ping",
+   "dir": "up",
+   "hex": "170000011f71fb04cb",
+   "fields": {
+    "type": "ping",
+    "client_time": 1234567890123
+   }
+  },
+  {
+   "name": "lease_request",
+   "dir": "up",
+   "hex": "1800",
+   "fields": {
+    "type": "lease",
+    "act": 0
+   }
+  },
+  {
+   "name": "action_back",
+   "dir": "up",
+   "hex": "1900070001",
+   "fields": {
+    "type": "action",
+    "req_id": 7,
+    "action": 1
+   }
+  },
+  {
+   "name": "macro_run",
+   "dir": "up",
+   "hex": "1a01000800145468e1bba32078c3a2792073706565642072756e",
+   "fields": {
+    "type": "macro",
+    "act": 1,
+    "req_id": 8,
+    "name": "Thợ xây speed run"
+   }
+  },
+  {
+   "name": "config",
+   "dir": "down",
+   "hex": "01000000000000000000000025050002d01e0b617663312e343245303146000000016742e01f8d6805000000000168ce3c80",
+   "fields": {
+    "type": "config",
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "codec": "avc1.42E01F",
+    "annexb_hex": "000000016742e01f8d6805000000000168ce3c80"
+   }
+  },
+  {
+   "name": "idr",
+   "dir": "down",
+   "hex": "0200000000000082350000001c000000016742e01f8d6805000000000168ce3c800000000165888400",
+   "fields": {
+    "type": "idr",
+    "pts_us": 33333,
+    "annexb_hex": "000000016742e01f8d6805000000000168ce3c800000000165888400"
+   }
+  },
+  {
+   "name": "p_frame",
+   "dir": "down",
+   "hex": "03000000000001046a0000000800000001419a0200",
+   "fields": {
+    "type": "p_frame",
+    "pts_us": 66666,
+    "annexb_hex": "00000001419a0200"
+   }
+  },
+  {
+   "name": "stats",
+   "dir": "down",
+   "hex": "0500000000000000000000000c012b0000073a000000030102",
+   "fields": {
+    "type": "stats",
+    "fps_x10": 299,
+    "bitrate_kbps": 1850,
+    "dropped": 3,
+    "encoder": 1,
+    "viewers": 2
+   }
+  },
+  {
+   "name": "server_hello",
+   "dir": "down",
+   "hex": "0600000000000000000000000b00010000010101050002d0",
+   "fields": {
+    "type": "server_hello",
+    "proto": 1,
+    "result": 0,
+    "lease": 1,
+    "preset": 1,
+    "encoder": 1,
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "name": "status_lease_lost",
+   "dir": "down",
+   "hex": "07000000000000000000000006001000000000",
+   "fields": {
+    "type": "status",
+    "code": 16,
+    "arg": 0
+   }
+  },
+  {
+   "name": "pong",
+   "dir": "down",
+   "hex": "080000000000000000000000080000011f71fb04cb",
+   "fields": {
+    "type": "pong",
+    "client_time": 1234567890123
+   }
+  },
+  {
+   "name": "action_result",
+   "dir": "down",
+   "hex": "0a00000000000000000000000400070000",
+   "fields": {
+    "type": "action_result",
+    "req_id": 7,
+    "result": 0
+   }
+  }
+ ],
+ "invalid_uplink": [
+  {
+   "name": "touch_short",
+   "hex": "1000000100"
+  },
+  {
+   "name": "touch_nan",
+   "hex": "100000017fc000003f000000ffff"
+  },
+  {
+   "name": "touch_bad_act",
+   "hex": "100900013e8000003f000000ffff"
+  },
+  {
+   "name": "text_len_mismatch",
+   "hex": "13000541"
+  },
+  {
+   "name": "text_bad_utf8",
+   "hex": "130001ff"
+  },
+  {
+   "name": "unknown_code",
+   "hex": "7f"
+  },
+  {
+   "name": "empty",
+   "hex": ""
+  },
+  {
+   "name": "macro_path_len",
+   "hex": "1a01000800ff41"
+  }
+ ]
+}

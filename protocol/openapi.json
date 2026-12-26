@@ -1,0 +1,1584 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "MyLDRemote",
+  "version": "1.0.0",
+  "description": "Web clients use the ldr_session cookie (HttpOnly, Secure, SameSite=Strict) and must send a matching Origin on every non-GET request. Android uses Authorization: Bearer. Errors always use the Error schema; code comes from error-codes.json."
+ },
+ "paths": {
+  "/api/v1/auth/login": {
+   "post": {
+    "summary": "Web: sets the session cookie. Android: returns tokens. 401 with TOTP_REQUIRED when the code is missing. Admins always need TOTP.",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LoginResponse"
+        }
+       }
+      }
+     },
+     "default": {
+      "description": "error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LoginRequest"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/refresh": {
+   "post": {
+    "summary": "Rotate the Android refresh token. A phone that lost the answer may repeat it for a minute; any other reuse of an old token revokes the whole family.",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TokenResponse"
+        }
+       }
+      }
+     },
+     "default": {
+      "description": "error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RefreshRequest"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/logout": {
+   "post": {
+    "summary": "End the session",
+    "responses": {
+     "204": {
+      "description": "ok"
+     },
+     "default": {
+      "description": "error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/me": {
+   "get": {
+    "summary": "Current user",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/User"
+        }
+       }
+      }
+     },
+     "default": {
+      "description": "error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/password": {
+   "post": {
+    "summary": "Change the caller's own password and end their other logins. FORBIDDEN when the current password is wrong.",
+    "responses": {
+     "204": {
+      "description": "ok"
+     },
+     "default": {
+      "description": "error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PasswordRequest"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/instances": {
+   "get": {
+    "summary": "Instances this user may see",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Instance"
+         }
+        }
+       }
+      }
+     },
+     "default": {
+      "description": "error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/instances/{id}/launch": {
+   "post": {
+    "summary": "launch (operator)",
+    "responses": {
+     "202": {
+      "description": "ok"
+     },
+     "default": {
+      "description": "error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/instances/{id}/quit": {
+   "post": {
+    "summary": "quit (operator)",
+    "responses": {
+     "202": {
+      "description": "ok"
+     },
+     "default": {
+      "description": "error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/instances/{id}/reboot": {
+   "post": {
+    "summary": "reboot (operator)",
+    "responses": {
+     "202": {
+      "description": "ok"
+     },
+     "default": {
+      "description": "error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/instances/{id}/thumbnail": {
+   "get": {
+    "summary": "JPEG 320 px wide; 404 INSTANCE_NOT_RUNNING when there is none",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "image/jpeg": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       }
+      }
+     },
+     "default": {
+      "description": "error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/instances/{id}/notifications": {
+   "get": {
+    "summary": "What apps have posted in Android, newest first (operator). Refreshed every 30 seconds. Notifications of Android itself, ongoing ones and those of running services are left out. ACTION_UNSUPPORTED while the instance cannot be asked, for example without ADB",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Notification"
+         }
+        }
+       }
+      }
+     },
+     "default": {
+      "description": "error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/instances/{id}/macros": {
+   "get": {
+    "summary": "Recorded macros",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Macro"
+         }
+        }
+       }
+      }
+     },
+     "default": {
+      "description": "error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/instances/{id}/macros/run": {
+   "post": {
+    "summary": "Run a macro (operator). It goes on without an open page. 409 LEASE_HELD_BY_OTHER while somebody else uses the instance.",
+    "responses": {
+     "202": {
+      "description": "ok"
+     },
+     "default": {
+      "description": "error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MacroRun"
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/instances/{id}/macros/stop": {
+   "post": {
+    "summary": "Stop the macro (operator), whoever started it",
+    "responses": {
+     "202": {
+      "description": "ok"
+     },
+     "default": {
+      "description": "error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/instances/{id}/apps/run": {
+   "post": {
+    "summary": "Start an app (lease)",
+    "responses": {
+     "202": {
+      "description": "ok"
+     },
+     "default": {
+      "description": "error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AppRequest"
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/instances/{id}/apps/kill": {
+   "post": {
+    "summary": "Stop an app (lease)",
+    "responses": {
+     "202": {
+      "description": "ok"
+     },
+     "default": {
+      "description": "error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AppRequest"
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/groups": {
+   "get": {
+    "summary": "How the caller arranges the instances they may see",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Groups"
+        }
+       }
+      }
+     },
+     "default": {
+      "description": "error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   },
+   "put": {
+    "summary": "Store the caller's choice and own groups. Never changes LDMultiPlayer.",
+    "responses": {
+     "204": {
+      "description": "ok"
+     },
+     "default": {
+      "description": "error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/GroupsRequest"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/sessions": {
+   "get": {
+    "summary": "Slots in use, limited to instances this user may see",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Sessions"
+        }
+       }
+      }
+     },
+     "default": {
+      "description": "error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/sessions/leases/{id}": {
+   "delete": {
+    "summary": "Revoke the lease on instance id (admin)",
+    "responses": {
+     "204": {
+      "description": "ok"
+     },
+     "default": {
+      "description": "error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/ws-ticket": {
+   "post": {
+    "summary": "One-time WebSocket ticket",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TicketResponse"
+        }
+       }
+      }
+     },
+     "default": {
+      "description": "error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TicketRequest"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/system/metrics": {
+   "get": {
+    "summary": "Host load",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Metrics"
+        }
+       }
+      }
+     },
+     "default": {
+      "description": "error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/settings": {
+   "get": {
+    "summary": "Host settings (admin)",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Settings"
+        }
+       }
+      }
+     },
+     "default": {
+      "description": "error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   },
+   "put": {
+    "summary": "Change the host settings (admin). Running streams follow at once.",
+    "responses": {
+     "204": {
+      "description": "ok"
+     },
+     "default": {
+      "description": "error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Settings"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/users": {
+   "get": {
+    "summary": "List users (admin)",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/User"
+         }
+        }
+       }
+      }
+     },
+     "default": {
+      "description": "error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "summary": "Create a user (admin)",
+    "responses": {
+     "201": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/User"
+        }
+       }
+      }
+     },
+     "default": {
+      "description": "error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewUser"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/users/{id}/instances": {
+   "put": {
+    "summary": "Set allowed instances (admin)",
+    "responses": {
+     "204": {
+      "description": "ok"
+     },
+     "default": {
+      "description": "error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/InstanceList"
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/users/{id}": {
+   "delete": {
+    "summary": "Delete a user (admin)",
+    "responses": {
+     "204": {
+      "description": "ok"
+     },
+     "default": {
+      "description": "error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/audit": {
+   "get": {
+    "summary": "Latest audit entries (admin)",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/AuditEntry"
+         }
+        }
+       }
+      }
+     },
+     "default": {
+      "description": "error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "maximum": 500,
+       "default": 100
+      }
+     }
+    ]
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "Error": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "integer"
+     },
+     "error": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "code",
+     "error"
+    ]
+   },
+   "LoginRequest": {
+    "type": "object",
+    "properties": {
+     "username": {
+      "type": "string"
+     },
+     "password": {
+      "type": "string"
+     },
+     "totp": {
+      "type": "string"
+     },
+     "client": {
+      "type": "string",
+      "enum": [
+       "web",
+       "android"
+      ]
+     },
+     "remember": {
+      "type": "boolean",
+      "default": false,
+      "description": "Web only: the session lasts 30 days instead of 12 hours"
+     }
+    },
+    "required": [
+     "username",
+     "password",
+     "client"
+    ]
+   },
+   "User": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer"
+     },
+     "username": {
+      "type": "string"
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "admin",
+       "operator",
+       "viewer"
+      ]
+     },
+     "instances": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "id",
+     "username",
+     "role",
+     "instances"
+    ]
+   },
+   "LoginResponse": {
+    "type": "object",
+    "properties": {
+     "user": {
+      "$ref": "#/components/schemas/User"
+     },
+     "access_token": {
+      "type": "string"
+     },
+     "refresh_token": {
+      "type": "string"
+     },
+     "expires_in": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "user"
+    ]
+   },
+   "RefreshRequest": {
+    "type": "object",
+    "properties": {
+     "refresh_token": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "refresh_token"
+    ]
+   },
+   "PasswordRequest": {
+    "type": "object",
+    "properties": {
+     "current": {
+      "type": "string"
+     },
+     "new": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 256
+     }
+    },
+    "required": [
+     "current",
+     "new"
+    ]
+   },
+   "TokenResponse": {
+    "type": "object",
+    "properties": {
+     "access_token": {
+      "type": "string"
+     },
+     "refresh_token": {
+      "type": "string"
+     },
+     "expires_in": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "access_token",
+     "refresh_token",
+     "expires_in"
+    ]
+   },
+   "Instance": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "profile": {
+      "type": "string",
+      "enum": [
+       "ld9",
+       "ld14"
+      ]
+     },
+     "index": {
+      "type": "integer"
+     },
+     "name": {
+      "type": "string"
+     },
+     "state": {
+      "type": "string",
+      "enum": [
+       "stopped",
+       "queued",
+       "starting",
+       "running"
+      ]
+     },
+     "width": {
+      "type": "integer"
+     },
+     "height": {
+      "type": "integer"
+     },
+     "viewers": {
+      "type": "integer"
+     },
+     "streaming": {
+      "type": "boolean"
+     },
+     "lease_user": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "macro_name": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The macro that is playing"
+     },
+     "macro_lap": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Which time the macro is playing, from 1"
+     },
+     "macro_times": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "How often it was asked to play; 0 is until it is stopped"
+     },
+     "notifications": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "How many notifications apps have posted; null when it is not known"
+     }
+    },
+    "required": [
+     "id",
+     "profile",
+     "index",
+     "name",
+     "state",
+     "width",
+     "height",
+     "viewers",
+     "streaming",
+     "lease_user",
+     "macro_name",
+     "notifications",
+     "macro_lap",
+     "macro_times"
+    ]
+   },
+   "Notification": {
+    "type": "object",
+    "properties": {
+     "package": {
+      "type": "string",
+      "description": "Android package of the app"
+     },
+     "title": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string"
+     },
+     "at": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Unix seconds of the last change"
+     }
+    },
+    "required": [
+     "package",
+     "title",
+     "text",
+     "at"
+    ]
+   },
+   "Macro": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "duration_ms": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "name",
+     "duration_ms"
+    ]
+   },
+   "MacroRun": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "times": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9999,
+      "default": 1,
+      "description": "How often it plays in a row; 0 is until it is stopped"
+     }
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "AppRequest": {
+    "type": "object",
+    "properties": {
+     "package": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "package"
+    ]
+   },
+   "Slot": {
+    "type": "object",
+    "properties": {
+     "instance_id": {
+      "type": "string"
+     },
+     "viewers": {
+      "type": "integer"
+     },
+     "lease_user": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "fps": {
+      "type": "integer"
+     },
+     "bitrate_kbps": {
+      "type": "integer"
+     },
+     "encoder": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "enum": [
+       "cpu",
+       "gpu",
+       "android",
+       null
+      ]
+     }
+    },
+    "required": [
+     "instance_id",
+     "viewers",
+     "lease_user",
+     "fps",
+     "bitrate_kbps",
+     "encoder"
+    ]
+   },
+   "Sessions": {
+    "type": "object",
+    "properties": {
+     "slots": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Slot"
+      }
+     }
+    },
+    "required": [
+     "slots"
+    ]
+   },
+   "TicketRequest": {
+    "type": "object",
+    "properties": {
+     "instance_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "instance_id"
+    ]
+   },
+   "TicketResponse": {
+    "type": "object",
+    "properties": {
+     "ticket": {
+      "type": "string"
+     },
+     "expires_in": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "ticket",
+     "expires_in"
+    ]
+   },
+   "Metrics": {
+    "type": "object",
+    "properties": {
+     "cpu_percent": {
+      "type": "number"
+     },
+     "ram_used_mb": {
+      "type": "integer"
+     },
+     "ram_total_mb": {
+      "type": "integer"
+     },
+     "vram_used_mb": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "vram_total_mb": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "cpu_percent",
+     "ram_used_mb",
+     "ram_total_mb",
+     "vram_used_mb",
+     "vram_total_mb"
+    ]
+   },
+   "NewUser": {
+    "type": "object",
+    "properties": {
+     "username": {
+      "type": "string"
+     },
+     "password": {
+      "type": "string"
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "operator",
+       "viewer"
+      ]
+     },
+     "instances": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "username",
+     "password",
+     "role",
+     "instances"
+    ]
+   },
+   "InstanceList": {
+    "type": "object",
+    "properties": {
+     "instances": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "instances"
+    ]
+   },
+   "AuditEntry": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer"
+     },
+     "at": {
+      "type": "integer",
+      "description": "Unix time in seconds"
+     },
+     "username": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "action": {
+      "type": "string"
+     },
+     "target": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "ok": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "id",
+     "at",
+     "username",
+     "action",
+     "target",
+     "ok"
+    ]
+   },
+   "Settings": {
+    "type": "object",
+    "properties": {
+     "encoder": {
+      "type": "string",
+      "enum": [
+       "auto",
+       "cpu",
+       "gpu"
+      ],
+      "description": "Only with window_capture in config.toml. Used by streams whose viewers leave the encoder on 0 (auto). auto takes the GPU while it has memory to spare."
+     },
+     "android": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Only with window_capture in config.toml, without which this is so for all of them. Instances whose picture comes straight from Android through ADB, so that their window is left alone. Without ADB the window is captured instead. Always in the answer; when it is missing in a request it stays as it is."
+     }
+    },
+    "required": [
+     "encoder"
+    ]
+   },
+   "Group": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+     },
+     "instances": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "name",
+     "instances"
+    ]
+   },
+   "Groups": {
+    "type": "object",
+    "properties": {
+     "source": {
+      "type": "string",
+      "enum": [
+       "ldmulti",
+       "own"
+      ]
+     },
+     "ldmulti": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "items": {
+       "$ref": "#/components/schemas/Group"
+      },
+      "description": "Groups made in LDMultiPlayer, read each time; null without its file"
+     },
+     "own": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Group"
+      }
+     }
+    },
+    "required": [
+     "source",
+     "ldmulti",
+     "own"
+    ]
+   },
+   "GroupsRequest": {
+    "type": "object",
+    "properties": {
+     "source": {
+      "type": "string",
+      "enum": [
+       "ldmulti",
+       "own"
+      ]
+     },
+     "own": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Group"
+      }
+     }
+    },
+    "required": [
+     "source",
+     "own"
+    ]
+   }
+  },
+  "securitySchemes": {
+   "cookie": {
+    "type": "apiKey",
+    "in": "cookie",
+    "name": "ldr_session"
+   },
+   "bearer": {
+    "type": "http",
+    "scheme": "bearer"
+   }
+  }
+ },
+ "security": [
+  {
+   "cookie": []
+  },
+  {
+   "bearer": []
+  }
+ ]
+}

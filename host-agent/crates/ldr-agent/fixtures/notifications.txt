@@ -1,0 +1,312 @@
+Current Notification Manager state:
+  Notification List:
+    NotificationRecord(0x0401590a: pkg=android user=UserHandle{-1} id=19 tag=null importance=3 key=-1|android|19|null|1000appImportanceLocked=false: Notification(channel=PHYSICAL_KEYBOARD pri=0 contentView=null vibrate=null sound=null defaults=0x0 flags=0x0 color=0xff607d8b vis=PRIVATE))
+      uid=1000 userId=-1
+      icon=Icon(typ=RESOURCE pkg=android id=0x010804d4) / android:drawable/ic_settings_language
+      flags=0x0
+      pri=0
+      key=-1|android|19|null|1000
+      seen=false
+      groupKey=-1|android|19|null|1000
+      fullscreenIntent=null
+      contentIntent=PendingIntent{570257b: PendingIntentRecord{c0d93b8 android startActivity}}
+      deleteIntent=null
+      tickerText=null
+      contentView=null
+      bigContentView=null
+      headsUpContentView=null
+      color=0xff607d8b      timeout=unknown
+      extras={
+          android.title=String (Định cấu hình bàn phím thực)
+          android.reduced.images=Boolean (true)
+          android.text=String (Nhấn để chọn ngôn ngữ và bố cục)
+          android.appInfo=ApplicationInfo (ApplicationInfo{b1eb05b android})
+      }
+      stats=SingleNotificationStats{posttimeElapsedMs=125360, posttimeToFirstClickMs=-1, posttimeToDismissMs=-1, airtimeCount=0, airtimeMs=0, currentAirtimeStartElapsedMs=-1, airtimeExpandedMs=0, posttimeToFirstVisibleExpansionMs=-1, currentAirtimeExpandedStartElapsedMs=-1, requestedImportance=3, naturalImportance=3, isNoisy=true}
+      mContactAffinity=0.0
+      mRecentlyIntrusive=false
+      mPackagePriority=0
+      mPackageVisibility=-1000
+      mUserImportance=DEFAULT
+      mImportance=DEFAULT
+      mImportanceExplanation=Bạn đặt tầm quan trọng của các thông báo này.
+      mIsAppImportanceLocked=false
+      mIntercept=false
+      mHidden==false
+      mGlobalSortKey=intrsv=1:grnk=0x0000:gsmry=1:nsk:rnk=0x0000
+      mRankingTimeMs=1797994757458
+      mCreationTimeMs=1797994758123
+      mVisibleSinceMs=0
+      mUpdateTimeMs=1797994758123
+      mInterruptionTimeMs=1797994758178
+      mSuppressedVisualEffects= 0
+      mSound= content://settings/system/notification_sound
+      mVibration= null
+      mAttributes= AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x0 tags= bundle=null
+      mLight= null
+      mShowBadge=false
+      mColorized=false
+      mIsInterruptive=true
+      effectiveNotificationChannel=NotificationChannel{mId='PHYSICAL_KEYBOARD', mName=Bàn phím thực, mDescription=, mImportance=3, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibration=null, mUserLockedFields=0, mFgServiceShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x0 tags= bundle=null, mBlockableSystem=true}
+      mAdjustments=[]
+    NotificationRecord(0x044d9f98: pkg=com.example.game user=UserHandle{0} id=1 tag=null importance=2 key=0|com.example.game|1|null|10061appImportanceLocked=false: Notification(channel=VPN pri=0 contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0xff607d8b category=sys vis=PUBLIC))
+      uid=10061 userId=0
+      icon=Icon(typ=RESOURCE pkg=com.example.game id=0x01080898) / android:drawable/vpn_connected
+      flags=0x10
+      pri=0
+      key=0|com.example.game|1|null|10061
+      seen=false
+      groupKey=0|com.example.game|1|null|10061
+      fullscreenIntent=null
+      contentIntent=PendingIntent{33d73f1: PendingIntentRecord{d1a2591 android startActivity}}
+      deleteIntent=null
+      tickerText=null
+      contentView=null
+      bigContentView=null
+      headsUpContentView=null
+      color=0xff607d8b      timeout=unknown
+      extras={
+          android.title=String (Khiên sắp hết)
+          android.reduced.images=Boolean (true)
+          android.text=String (Còn 30 phút)
+          android.appInfo=ApplicationInfo (ApplicationInfo{b1eb05b android})
+      }
+      stats=SingleNotificationStats{posttimeElapsedMs=137008, posttimeToFirstClickMs=-1, posttimeToDismissMs=-1, airtimeCount=0, airtimeMs=0, currentAirtimeStartElapsedMs=-1, airtimeExpandedMs=0, posttimeToFirstVisibleExpansionMs=-1, currentAirtimeExpandedStartElapsedMs=-1, requestedImportance=3, naturalImportance=2, isNoisy=true}
+      mContactAffinity=0.0
+      mRecentlyIntrusive=false
+      mPackagePriority=0
+      mPackageVisibility=-1000
+      mUserImportance=LOW
+      mImportance=LOW
+      mImportanceExplanation=Bạn đặt tầm quan trọng của các thông báo này.
+      mIsAppImportanceLocked=false
+      mIntercept=false
+      mHidden==false
+      mGlobalSortKey=intrsv=1:grnk=0x0001:gsmry=1:nsk:rnk=0x0001
+      mRankingTimeMs=1797994768972
+      mCreationTimeMs=1797994769066
+      mVisibleSinceMs=0
+      mUpdateTimeMs=1797994800000
+      mInterruptionTimeMs=1797994769827
+      mSuppressedVisualEffects= 0
+      mSound= content://settings/system/notification_sound
+      mVibration= null
+      mAttributes= AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x0 tags= bundle=null
+      mLight= null
+      mShowBadge=true
+      mColorized=false
+      mIsInterruptive=true
+      effectiveNotificationChannel=NotificationChannel{mId='default', mName=Game, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibration=null, mUserLockedFields=0, mFgServiceShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x0 tags= bundle=null, mBlockableSystem=false}
+      mAdjustments=[]
+    NotificationRecord(0x044d9f98: pkg=android user=UserHandle{0} id=17 tag=Vpn importance=2 key=0|android|17|Vpn|1000appImportanceLocked=false: Notification(channel=VPN pri=0 contentView=null vibrate=null sound=null defaults=0x0 flags=0x2 color=0xff607d8b category=sys vis=PUBLIC))
+      uid=1000 userId=0
+      icon=Icon(typ=RESOURCE pkg=android id=0x01080898) / android:drawable/vpn_connected
+      flags=0x2
+      pri=0
+      key=0|android|17|Vpn|1000
+      seen=false
+      groupKey=0|android|17|Vpn|1000
+      fullscreenIntent=null
+      contentIntent=PendingIntent{33d73f1: PendingIntentRecord{d1a2591 android startActivity}}
+      deleteIntent=null
+      tickerText=null
+      contentView=null
+      bigContentView=null
+      headsUpContentView=null
+      color=0xff607d8b      timeout=unknown
+      extras={
+          android.title=String (Đã ngắt kết nối khỏi VPN luôn bật)
+          android.reduced.images=Boolean (true)
+          android.text=String (Thay đổi cài đặt mạng hoặc VPN)
+          android.appInfo=ApplicationInfo (ApplicationInfo{b1eb05b android})
+      }
+      stats=SingleNotificationStats{posttimeElapsedMs=137008, posttimeToFirstClickMs=-1, posttimeToDismissMs=-1, airtimeCount=0, airtimeMs=0, currentAirtimeStartElapsedMs=-1, airtimeExpandedMs=0, posttimeToFirstVisibleExpansionMs=-1, currentAirtimeExpandedStartElapsedMs=-1, requestedImportance=3, naturalImportance=2, isNoisy=true}
+      mContactAffinity=0.0
+      mRecentlyIntrusive=false
+      mPackagePriority=0
+      mPackageVisibility=-1000
+      mUserImportance=LOW
+      mImportance=LOW
+      mImportanceExplanation=Bạn đặt tầm quan trọng của các thông báo này.
+      mIsAppImportanceLocked=false
+      mIntercept=false
+      mHidden==false
+      mGlobalSortKey=intrsv=1:grnk=0x0001:gsmry=1:nsk:rnk=0x0001
+      mRankingTimeMs=1797994768972
+      mCreationTimeMs=1797994769066
+      mVisibleSinceMs=0
+      mUpdateTimeMs=1797994769066
+      mInterruptionTimeMs=1797994769827
+      mSuppressedVisualEffects= 0
+      mSound= content://settings/system/notification_sound
+      mVibration= null
+      mAttributes= AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x0 tags= bundle=null
+      mLight= null
+      mShowBadge=true
+      mColorized=false
+      mIsInterruptive=true
+      effectiveNotificationChannel=NotificationChannel{mId='VPN', mName=Trạng thái VPN, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibration=null, mUserLockedFields=0, mFgServiceShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x0 tags= bundle=null, mBlockableSystem=false}
+      mAdjustments=[]
+    NotificationRecord(0x044d9f98: pkg=com.example.game user=UserHandle{0} id=2 tag=null importance=2 key=0|com.example.game|2|null|10061appImportanceLocked=false: Notification(channel=VPN pri=0 contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0xff607d8b category=sys vis=PUBLIC))
+      uid=10061 userId=0
+      icon=Icon(typ=RESOURCE pkg=com.example.game id=0x01080898) / android:drawable/vpn_connected
+      flags=0x10
+      pri=0
+      key=0|com.example.game|2|null|10061
+      seen=false
+      groupKey=0|com.example.game|2|null|10061
+      fullscreenIntent=null
+      contentIntent=PendingIntent{33d73f1: PendingIntentRecord{d1a2591 android startActivity}}
+      deleteIntent=null
+      tickerText=null
+      contentView=null
+      bigContentView=null
+      headsUpContentView=null
+      color=0xff607d8b      timeout=unknown
+      extras={
+          android.title=String (Làng của bạn (số 1))
+          android.reduced.images=Boolean (true)
+          android.text=String (Quân đã sẵn sàng!)
+          android.bigText=SpannableString (Quân đã sẵn sàng!
+  Vào chơi ngay = có quà)
+          android.appInfo=ApplicationInfo (ApplicationInfo{b1eb05b android})
+      }
+      stats=SingleNotificationStats{posttimeElapsedMs=137008, posttimeToFirstClickMs=-1, posttimeToDismissMs=-1, airtimeCount=0, airtimeMs=0, currentAirtimeStartElapsedMs=-1, airtimeExpandedMs=0, posttimeToFirstVisibleExpansionMs=-1, currentAirtimeExpandedStartElapsedMs=-1, requestedImportance=3, naturalImportance=2, isNoisy=true}
+      mContactAffinity=0.0
+      mRecentlyIntrusive=false
+      mPackagePriority=0
+      mPackageVisibility=-1000
+      mUserImportance=LOW
+      mImportance=LOW
+      mImportanceExplanation=Bạn đặt tầm quan trọng của các thông báo này.
+      mIsAppImportanceLocked=false
+      mIntercept=false
+      mHidden==false
+      mGlobalSortKey=intrsv=1:grnk=0x0001:gsmry=1:nsk:rnk=0x0001
+      mRankingTimeMs=1797994768972
+      mCreationTimeMs=1797994769066
+      mVisibleSinceMs=0
+      mUpdateTimeMs=1797994900000
+      mInterruptionTimeMs=1797994769827
+      mSuppressedVisualEffects= 0
+      mSound= content://settings/system/notification_sound
+      mVibration= null
+      mAttributes= AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x0 tags= bundle=null
+      mLight= null
+      mShowBadge=true
+      mColorized=false
+      mIsInterruptive=true
+      effectiveNotificationChannel=NotificationChannel{mId='default', mName=Game, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibration=null, mUserLockedFields=0, mFgServiceShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x0 tags= bundle=null, mBlockableSystem=false}
+      mAdjustments=[]
+    NotificationRecord(0x044d9f98: pkg=com.example.game user=UserHandle{0} id=3 tag=null importance=2 key=0|com.example.game|3|null|10061appImportanceLocked=false: Notification(channel=VPN pri=0 contentView=null vibrate=null sound=null defaults=0x0 flags=0x62 color=0xff607d8b category=sys vis=PUBLIC))
+      uid=10061 userId=0
+      icon=Icon(typ=RESOURCE pkg=com.example.game id=0x01080898) / android:drawable/vpn_connected
+      flags=0x62
+      pri=0
+      key=0|com.example.game|3|null|10061
+      seen=false
+      groupKey=0|com.example.game|3|null|10061
+      fullscreenIntent=null
+      contentIntent=PendingIntent{33d73f1: PendingIntentRecord{d1a2591 android startActivity}}
+      deleteIntent=null
+      tickerText=null
+      contentView=null
+      bigContentView=null
+      headsUpContentView=null
+      color=0xff607d8b      timeout=unknown
+      extras={
+          android.title=String (Đang tải)
+          android.reduced.images=Boolean (true)
+          android.text=null
+          android.appInfo=ApplicationInfo (ApplicationInfo{b1eb05b android})
+      }
+      stats=SingleNotificationStats{posttimeElapsedMs=137008, posttimeToFirstClickMs=-1, posttimeToDismissMs=-1, airtimeCount=0, airtimeMs=0, currentAirtimeStartElapsedMs=-1, airtimeExpandedMs=0, posttimeToFirstVisibleExpansionMs=-1, currentAirtimeExpandedStartElapsedMs=-1, requestedImportance=3, naturalImportance=2, isNoisy=true}
+      mContactAffinity=0.0
+      mRecentlyIntrusive=false
+      mPackagePriority=0
+      mPackageVisibility=-1000
+      mUserImportance=LOW
+      mImportance=LOW
+      mImportanceExplanation=Bạn đặt tầm quan trọng của các thông báo này.
+      mIsAppImportanceLocked=false
+      mIntercept=false
+      mHidden==false
+      mGlobalSortKey=intrsv=1:grnk=0x0001:gsmry=1:nsk:rnk=0x0001
+      mRankingTimeMs=1797994768972
+      mCreationTimeMs=1797994769066
+      mVisibleSinceMs=0
+      mUpdateTimeMs=1797994950000
+      mInterruptionTimeMs=1797994769827
+      mSuppressedVisualEffects= 0
+      mSound= content://settings/system/notification_sound
+      mVibration= null
+      mAttributes= AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x0 tags= bundle=null
+      mLight= null
+      mShowBadge=true
+      mColorized=false
+      mIsInterruptive=true
+      effectiveNotificationChannel=NotificationChannel{mId='default', mName=Game, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibration=null, mUserLockedFields=0, mFgServiceShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x0 tags= bundle=null, mBlockableSystem=false}
+      mAdjustments=[]
+    NotificationRecord(0x044d9f98: pkg=com.example.game user=UserHandle{0} id=4 tag=null importance=2 key=0|com.example.game|4|null|10061appImportanceLocked=false: Notification(channel=VPN pri=0 contentView=null vibrate=null sound=null defaults=0x0 flags=0x210 color=0xff607d8b category=sys vis=PUBLIC))
+      uid=10061 userId=0
+      icon=Icon(typ=RESOURCE pkg=com.example.game id=0x01080898) / android:drawable/vpn_connected
+      flags=0x210
+      pri=0
+      key=0|com.example.game|4|null|10061
+      seen=false
+      groupKey=0|com.example.game|4|null|10061
+      fullscreenIntent=null
+      contentIntent=PendingIntent{33d73f1: PendingIntentRecord{d1a2591 android startActivity}}
+      deleteIntent=null
+      tickerText=null
+      contentView=null
+      bigContentView=null
+      headsUpContentView=null
+      color=0xff607d8b      timeout=unknown
+      extras={
+          android.title=String ()
+          android.reduced.images=Boolean (true)
+          android.text=null
+          android.appInfo=ApplicationInfo (ApplicationInfo{b1eb05b android})
+      }
+      stats=SingleNotificationStats{posttimeElapsedMs=137008, posttimeToFirstClickMs=-1, posttimeToDismissMs=-1, airtimeCount=0, airtimeMs=0, currentAirtimeStartElapsedMs=-1, airtimeExpandedMs=0, posttimeToFirstVisibleExpansionMs=-1, currentAirtimeExpandedStartElapsedMs=-1, requestedImportance=3, naturalImportance=2, isNoisy=true}
+      mContactAffinity=0.0
+      mRecentlyIntrusive=false
+      mPackagePriority=0
+      mPackageVisibility=-1000
+      mUserImportance=LOW
+      mImportance=LOW
+      mImportanceExplanation=Bạn đặt tầm quan trọng của các thông báo này.
+      mIsAppImportanceLocked=false
+      mIntercept=false
+      mHidden==false
+      mGlobalSortKey=intrsv=1:grnk=0x0001:gsmry=1:nsk:rnk=0x0001
+      mRankingTimeMs=1797994768972
+      mCreationTimeMs=1797994769066
+      mVisibleSinceMs=0
+      mUpdateTimeMs=1797994960000
+      mInterruptionTimeMs=1797994769827
+      mSuppressedVisualEffects= 0
+      mSound= content://settings/system/notification_sound
+      mVibration= null
+      mAttributes= AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x0 tags= bundle=null
+      mLight= null
+      mShowBadge=true
+      mColorized=false
+      mIsInterruptive=true
+      effectiveNotificationChannel=NotificationChannel{mId='default', mName=Game, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibration=null, mUserLockedFields=0, mFgServiceShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x0 tags= bundle=null, mBlockableSystem=false}
+      mAdjustments=[]
+  
+  mUseAttentionLight=false
+  mHasLight=false
+  mNotificationPulseEnabled=true
+  mSoundNotificationKey=null
+  mVibrateNotificationKey=null
+  mDisableNotificationEffects=false
+  mCallState=CALL_STATE_IDLE
+  mSystemReady=true
+  mMaxPackageEnqueueRate=5.0
+  mArchive=Archive (6 notifications)
+  mArchive=Archive (1 notifications)
+    StatusBarNotification(pkg=com.example.game user=UserHandle{0} id=9 tag=null key=0|com.example.game|9|null|10061: Notification(channel=default pri=0 contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0x00000000 vis=PRIVATE))
+    ...

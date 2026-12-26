@@ -1,0 +1,39 @@
+{
+  "mcpServers": {
+    "codegraph": {
+      "type": "stdio",
+      "command": "cmd",
+      "args": [
+        "/c",
+        "codegraph",
+        "serve",
+        "--mcp"
+      ]
+    },
+    "serena": {
+      "type": "stdio",
+      "command": "${USERPROFILE}/.local/uv-tools/serena-agent/Scripts/serena.exe",
+      "args": [
+        "start-mcp-server",
+        "--context",
+        "claude-code",
+        "--project-from-cwd",
+        "--open-web-dashboard",
+        "false"
+      ]
+    },
+    "context-mode": {
+      "type": "stdio",
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "context-mode@2.2.24",
+        "mcp",
+        "--agent",
+        "claude-code"
+      ]
+    }
+  }
+}

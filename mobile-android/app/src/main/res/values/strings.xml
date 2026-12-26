@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Same wording as the web client wherever both have the text. -->
+<resources>
+    <string name="app_name">MyLDRemote</string>
+
+    <!-- Login -->
+    <string name="login_intro">Xem và điều khiển các máy LDPlayer của bạn.</string>
+    <string name="label_host_url">Địa chỉ máy chủ</string>
+    <string name="hint_host_url">Người quản trị cho bạn địa chỉ này, ví dụ https://ld.example.com</string>
+    <string name="label_username">Tên đăng nhập</string>
+    <string name="label_password">Mật khẩu</string>
+    <string name="label_totp">Mã xác thực</string>
+    <string name="hint_totp">Nhập 6 số đang hiện trong ứng dụng xác thực.</string>
+    <string name="action_login">Đăng nhập</string>
+    <string name="action_logging_in">Đang đăng nhập</string>
+    <string name="error_host_invalid">Địa chỉ máy chủ phải bắt đầu bằng https://</string>
+    <string name="error_fields_required">Hãy nhập đủ địa chỉ máy chủ, tên đăng nhập và mật khẩu.</string>
+    <string name="error_totp_digits">Mã xác thực gồm đúng 6 số.</string>
+    <string name="error_wrong_password">Tên đăng nhập hoặc mật khẩu chưa đúng.</string>
+    <string name="error_wrong_code">Tên đăng nhập, mật khẩu hoặc mã chưa đúng.</string>
+    <string name="error_session_expired">Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.</string>
+
+    <!-- Start -->
+    <string name="starting">Đang kết nối máy chủ.</string>
+    <string name="unreachable_title">Chưa vào được máy chủ</string>
+    <string name="unreachable_body">Bạn vẫn đang đăng nhập ở %1$s.</string>
+    <string name="action_retry">Thử lại</string>
+    <string name="action_open_login">Đổi địa chỉ hoặc đăng nhập lại</string>
+
+    <!-- What the host answers -->
+    <string name="code_bad_request">Yêu cầu không hợp lệ.</string>
+    <string name="code_unauthorized">Phiên đăng nhập đã hết hạn.</string>
+    <string name="code_forbidden">Tài khoản này không có quyền làm việc đó.</string>
+    <string name="code_not_found">Không tìm thấy mục này.</string>
+    <string name="code_rate_limited">Thao tác quá nhanh. Hãy đợi một lát rồi thử lại.</string>
+    <string name="code_internal">Máy chủ gặp lỗi. Hãy thử lại.</string>
+    <string name="code_protocol_version">Ứng dụng và máy chủ khác phiên bản. Hãy cập nhật ứng dụng.</string>
+    <string name="code_lease_held_by_other">Người khác đang dùng máy này. Bạn điều khiển được ngay khi họ ngừng.</string>
+    <string name="code_lease_required">Bạn cần quyền điều khiển để làm việc này.</string>
+    <string name="code_lease_lost">Quyền điều khiển đã kết thúc.</string>
+    <string name="code_instance_not_running">Máy này chưa chạy.</string>
+    <string name="code_window_minimized">Cửa sổ LDPlayer đang bị thu nhỏ trên máy chủ.</string>
+    <string name="code_source_changed">Nguồn hình vừa thay đổi.</string>
+    <string name="code_capture_failed">Không lấy được hình từ máy này.</string>
+    <string name="code_action_unsupported">Máy này không hỗ trợ lệnh đó. Muốn xem hình, chạm hoặc chạy macro, hãy bật ADB trong cài đặt LDPlayer.</string>
+    <string name="code_ldconsole_failed">LDPlayer không chạy được lệnh.</string>
+    <string name="code_macro_running">Máy này đang chạy một macro.</string>
+    <string name="code_other">Máy chủ báo mã %1$d.</string>
+    <string name="error_host_off">Host đang tắt hoặc không kết nối được.</string>
+    <string name="error_unknown">Có lỗi chưa rõ nguyên nhân. Hãy thử lại.</string>
+    <string name="error_with_subject">%1$s: %2$s</string>
+
+    <!-- List -->
+    <string name="filter_all">Tất cả</string>
+    <string name="filter_opening">Đang mở</string>
+    <string name="filter_notified">Có thông báo</string>
+    <string name="state_running">Đang chạy</string>
+    <string name="state_starting">Đang khởi động</string>
+    <string name="state_queued">Chờ khởi động</string>
+    <string name="state_stopped">Đã tắt</string>
+    <string name="instance_line">%1$s · %2$s số %3$d</string>
+    <string name="use_none">Chưa có ai dùng</string>
+    <string name="use_lease">%1$s đang điều khiển</string>
+    <string name="use_viewers">%1$d người xem</string>
+    <string name="use_macro">Macro: %1$s</string>
+    <string name="use_macro_lap">Macro %1$d/%2$s: %3$s</string>
+    <string name="endless" translatable="false">∞</string>
+    <string name="picture_host_off">Host đang tắt</string>
+    <string name="picture_none">Chưa có ảnh</string>
+    <string name="picture_not_running">Máy chưa chạy</string>
+    <string name="notifications">%1$d thông báo</string>
+    <string name="view_instance">Xem %1$s</string>
+    <string name="launch_instance">Khởi động %1$s</string>
+    <string name="reboot_instance">Khởi động lại %1$s</string>
+    <string name="quit_instance">Tắt %1$s</string>
+    <string name="cancel_macro_on">Hủy macro trên %1$s</string>
+    <string name="confirm_quit_title">Tắt %1$s?</string>
+    <string name="confirm_quit_action">Tắt máy</string>
+    <string name="confirm_reboot_title">Khởi động lại %1$s?</string>
+    <string name="confirm_reboot_action">Khởi động lại</string>
+    <string name="confirm_body">Ứng dụng đang mở trong máy này sẽ bị đóng.</string>
+    <string name="confirm_no">Không, quay lại</string>
+    <string name="list_loading">Đang tải danh sách máy.</string>
+    <string name="list_empty">Tài khoản này chưa được gán máy nào. Hãy nhờ quản trị viên gán máy.</string>
+    <string name="list_no_match">Không có máy nào ở mục này. Hãy chọn mục khác ở trên.</string>
+    <string name="list_host_off">Host đang tắt. Danh sách tự cập nhật khi host bật lại.</string>
+    <string name="list_not_updated">Chưa cập nhật được danh sách máy. %1$s</string>
+    <string name="usage_cpu">CPU</string>
+    <string name="usage_ram">RAM</string>
+    <string name="usage_vram">VRAM</string>
+    <string name="usage_percent">%1$d%%</string>
+    <string name="usage_gb">%1$s/%2$s GB</string>
+    <string name="usage_unknown">Không đo được</string>
+    <string name="role_admin">Quản trị</string>
+    <string name="role_operator">Điều khiển</string>
+    <string name="role_viewer">Chỉ xem</string>
+    <string name="action_refresh">Cập nhật danh sách</string>
+    <string name="action_logout">Đăng xuất</string>
+
+    <!-- Viewer -->
+    <string name="screen_of">Màn hình %1$s</string>
+    <string name="conn_connecting">Đang kết nối.</string>
+    <string name="conn_retrying">Mất kết nối. Đang thử kết nối lại.</string>
+    <string name="conn_waiting">Đã kết nối. Đang đợi hình.</string>
+    <string name="action_reconnect">Kết nối lại</string>
+    <string name="key_back">Quay lại</string>
+    <string name="key_home">Màn hình chính</string>
+    <string name="key_recent">Gần đây</string>
+    <string name="key_volume_up">Tăng âm</string>
+    <string name="key_volume_down">Giảm âm</string>
+    <string name="key_shake">Lắc máy</string>
+    <string name="fullscreen_on">Toàn màn hình</string>
+    <string name="fullscreen_off">Thoát toàn màn hình</string>
+    <string name="back_to_list">Về danh sách máy</string>
+    <string name="number_fps">FPS</string>
+    <string name="number_rtt">Trễ mạng</string>
+    <string name="number_bitrate">Tốc độ hình</string>
+    <string name="number_none" translatable="false">...</string>
+    <string name="value_ms">%1$d ms</string>
+    <string name="value_kbps">%1$s kbps</string>
+    <string name="control_none">Chạm vào hình để điều khiển máy này.</string>
+    <string name="control_mine">Bạn đang điều khiển máy này.</string>
+    <string name="view_only">Tài khoản của bạn chỉ xem được hình.</string>
+    <string name="picture_broken">Hình bị lỗi. Đang tải lại hình.</string>
+    <string name="command">Lệnh</string>
+    <string name="macro_title">Macro</string>
+    <string name="macro_reload">Tải lại danh sách macro</string>
+    <string name="macro_times">Số lần (0 là vô hạn)</string>
+    <string name="macro_times_invalid">Hãy nhập số từ 0 đến 9999.</string>
+    <string name="macro_run">Chạy %1$s</string>
+    <string name="macro_stop">Dừng macro</string>
+    <string name="macro_seconds">%1$d giây</string>
+    <string name="macro_minutes">%1$d phút %2$d giây</string>
+    <string name="macro_loading">Đang tải danh sách macro.</string>
+    <string name="macro_load_failed">Chưa tải được danh sách macro. %1$s</string>
+    <string name="macro_empty">Máy này chưa có macro nào. Hãy ghi macro trong LDPlayer.</string>
+    <string name="macro_goes_on">Macro vẫn chạy tiếp khi bạn rời màn hình này.</string>
+    <string name="macro_running">Đang chạy macro. %1$s</string>
+    <string name="macro_running_lap">Đang chạy macro, lần %1$d/%2$d. %3$s</string>
+    <string name="macro_running_endless">Đang chạy macro, lần %1$d, lặp vô hạn. %2$s</string>
+    <string name="macro_touch_note">Bạn vẫn chạm và gõ được, nhưng chạm cùng lúc với macro thì game có thể hiểu là hai ngón.</string>
+    <string name="macro_finished">Macro đã chạy xong.</string>
+    <string name="macro_stopped">Đã dừng macro.</string>
+    <string name="macro_failed">Macro bị ngắt vì mất kết nối với máy ảo.</string>
+    <string name="text_title">Gõ chữ</string>
+    <string name="text_label">Gõ chữ gửi vào máy ảo</string>
+    <string name="text_hint">Chọn ô nhập trong máy ảo trước rồi mới gửi.</string>
+    <string name="text_send">Gửi chữ</string>
+    <string name="quality_title">Chất lượng hình</string>
+    <string name="quality_label">Độ nét</string>
+    <string name="quality_note">Thay đổi áp dụng cho mọi người đang xem máy này.</string>
+    <string name="quality_upscale">Android trong máy này chạy %1$dx%2$d, nên Full HD chỉ phóng to hình, không thêm chi tiết.</string>
+    <string-array name="presets">
+        <item>Tiết kiệm (360p, 30 FPS)</item>
+        <item>HD (720p, 30 FPS)</item>
+        <item>HD mượt (720p, 60 FPS)</item>
+        <item>Full HD (1080p, 30 FPS)</item>
+        <item>Full HD mượt (1080p, 60 FPS)</item>
+    </string-array>
+</resources>

@@ -1,0 +1,16 @@
+target/
+node_modules/
+dist/
+.angular/
+.gradle/
+build/
+local.properties
+.codegraph/
+.serena/
+config.toml
+*.db
+*.db-*
+.env
+host-agent/data/
+.kotlin/
+/PLAN.html

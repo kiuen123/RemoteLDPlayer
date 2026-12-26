@@ -1,0 +1,10 @@
+# The web app: http://localhost:8088. The agent itself must run on Windows, not here.
+# Other devices of the tailnet come in through port 8089, which keeps their addresses:
+#   tailscale serve --bg --tcp=8088 --proxy-protocol=2 tcp://127.0.0.1:8089
+name: myldremote
+services:
+  web:
+    build: web-client
+    # This PC only; Tailscale forwards what comes from its network.
+    ports: ["127.0.0.1:8088:80", "127.0.0.1:8089:81"]
+    restart: unless-stopped

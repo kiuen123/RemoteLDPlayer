@@ -1,0 +1,31 @@
+# Copy to config.toml. Every key is optional; the values below are the defaults unless noted.
+
+# "local": plain HTTP for this PC. A LAN address is used only if you write it in `bind`.
+# "remote": `bind` must stay on 127.0.0.1, with an HTTPS proxy such as `tailscale serve` in front.
+app_mode = "local"
+bind = "127.0.0.1:8443"
+
+# Browser origins that may use the API. In local mode the default is localhost and 127.0.0.1 on
+# the bind port. In remote mode it is required and every entry must be https.
+# allowed_origins = ["https://my-pc.my-tailnet.ts.net"]
+# With the web app in Docker (compose.yaml), put its address first; ldr-host opens the first one:
+# allowed_origins = ["http://localhost:8088", "http://localhost:8443", "http://127.0.0.1:8443", "http://127.0.0.1:8088"]
+# To open it from other devices with Tailscale, add this PC's name there (`tailscale status --json`,
+# DNSName) and run `tailscale serve --bg 8443` once. The https is needed for login and video:
+# "https://my-pc.my-tailnet.ts.net"
+# Without https: add "http://<Tailscale IP of this PC>:8088" and run
+# `tailscale serve --bg --tcp=8088 tcp://127.0.0.1:8088` once.
+
+# Relative paths start at the folder of this file.
+data_dir = "data"
+web_dir = "../web-client/dist/web-client/browser"
+
+# LDPlayer install folders. Leave one out if it is not installed. (No default.)
+ld9_path = 'H:\LDPlayer\LDPlayer9'
+ld14_path = 'H:\LDPlayer\LDPlayer14'
+
+lease_idle_secs = 60
+
+# The picture comes straight from Android, which needs ADB in each instance. true goes back to
+# capturing the LDPlayer windows, which locks the mouse in Parsec while somebody watches.
+window_capture = false
