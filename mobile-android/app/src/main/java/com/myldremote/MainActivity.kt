@@ -18,15 +18,20 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import com.myldremote.domain.ApiException
+import com.myldremote.domain.AppRelease
 import com.myldremote.domain.Instance
 import com.myldremote.domain.InstanceFilter
 import com.myldremote.domain.User
+import com.myldremote.ui.UpdateDialog
+import com.myldremote.ui.UpdateDialogState
 import com.myldremote.ui.errorText
 import com.myldremote.ui.instances.InstancesScreen
 import com.myldremote.ui.login.CenteredPanel
@@ -41,6 +46,8 @@ import com.myldremote.ui.theme.MyLDRemoteTheme
 import com.myldremote.ui.theme.SystemBarIcons
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.launch
+import java.io.File
 
 private sealed interface AppRoute {
     data object Checking : AppRoute
@@ -71,8 +78,94 @@ private fun MyLdRemoteRoot(app: MyLdRemoteApp) {
     var checkAttempt by remember { mutableIntStateOf(0) }
     // Kept here so that it is still chosen after a visit to a machine.
     var filter by remember { mutableStateOf(InstanceFilter.ALL) }
+    var updateDialog by remember { mutableStateOf<UpdateDialogState?>(null) }
     val sessionExpiredMsg = stringResource(R.string.error_session_expired)
     val resources = LocalResources.current
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+
+    fun installApk(apk: File) {
+        if (!app.updater.canRequestInstall(context)) {
+            val current = updateDialog as? UpdateDialogState.Available ?: return
+            updateDialog = current.copy(needsInstallPermission = true, downloadedApk = apk)
+            return
+        }
+        val current = updateDialog as? UpdateDialogState.Available
+        if (current != null) {
+            updateDialog = current.copy(needsInstallPermission = false, error = null)
+        }
+        try {
+            context.startActivity(app.updater.createInstallIntent(context, apk))
+        } catch (e: Exception) {
+            if (current != null) {
+                updateDialog = current.copy(
+                    error = resources.getString(R.string.update_download_failed, e.message ?: resources.errorText(e)),
+                )
+            }
+        }
+    }
+
+    fun checkUpdate(manual: Boolean) {
+        if (manual) updateDialog = UpdateDialogState.Checking
+        scope.launch {
+            try {
+                val release = app.updater.checkForUpdate(BuildConfig.VERSION_NAME)
+                if (release != null) {
+                    updateDialog = UpdateDialogState.Available(release, BuildConfig.VERSION_NAME)
+                } else if (manual) {
+                    updateDialog = UpdateDialogState.UpToDate(BuildConfig.VERSION_NAME)
+                }
+            } catch (e: Exception) {
+                currentCoroutineContext().ensureActive()
+                if (manual) {
+                    updateDialog = UpdateDialogState.CheckFailed(e.message ?: resources.errorText(e))
+                }
+            }
+        }
+    }
+
+    fun downloadAndInstall(release: AppRelease) {
+        updateDialog = UpdateDialogState.Available(
+            release = release,
+            currentVersion = BuildConfig.VERSION_NAME,
+            downloading = true,
+            progress = 0,
+        )
+        scope.launch {
+            try {
+                val dir = File(context.cacheDir, "updates")
+                val apk = app.updater.downloadAndVerify(release, dir) { percent ->
+                    val current = updateDialog as? UpdateDialogState.Available ?: return@downloadAndVerify
+                    updateDialog = current.copy(progress = percent)
+                }
+                updateDialog = UpdateDialogState.Available(
+                    release = release,
+                    currentVersion = BuildConfig.VERSION_NAME,
+                    downloading = false,
+                    progress = 100,
+                    downloadedApk = apk,
+                    needsInstallPermission = !app.updater.canRequestInstall(context),
+                )
+                installApk(apk)
+            } catch (e: Exception) {
+                currentCoroutineContext().ensureActive()
+                updateDialog = UpdateDialogState.Available(
+                    release = release,
+                    currentVersion = BuildConfig.VERSION_NAME,
+                    downloading = false,
+                    error = resources.getString(
+                        R.string.update_download_failed,
+                        e.message ?: resources.errorText(e),
+                    ),
+                )
+            }
+        }
+    }
+
+    // Check GitHub Releases silently on start; errors are ignored until the user checks manually.
+    LaunchedEffect(Unit) {
+        checkUpdate(manual = false)
+    }
 
     LaunchedEffect(checkAttempt) {
         val tokens = app.tokenStore.load()
@@ -126,6 +219,7 @@ private fun MyLdRemoteRoot(app: MyLdRemoteApp) {
             filter = filter,
             onFilter = { filter = it },
             onOpenRemote = { instance -> route = AppRoute.Remote(current.user, instance) },
+            onCheckUpdate = { checkUpdate(manual = true) },
             onSessionExpired = { route = AppRoute.Login(notice = sessionExpiredMsg) },
             onLoggedOut = { route = AppRoute.Login() },
         )
@@ -141,6 +235,18 @@ private fun MyLdRemoteRoot(app: MyLdRemoteApp) {
                 onSessionExpired = { route = AppRoute.Login(notice = sessionExpiredMsg) },
             )
         }
+    }
+
+    updateDialog?.let { state ->
+        UpdateDialog(
+            state = state,
+            onDownloadAndInstall = ::downloadAndInstall,
+            onInstallReady = ::installApk,
+            onOpenInstallSettings = {
+                context.startActivity(app.updater.createUnknownSourcesIntent(context))
+            },
+            onDismiss = { updateDialog = null },
+        )
     }
 }
 

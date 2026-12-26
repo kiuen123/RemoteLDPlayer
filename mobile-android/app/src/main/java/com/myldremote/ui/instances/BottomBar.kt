@@ -31,7 +31,13 @@ import kotlin.math.roundToInt
 
 /** How loaded the host is, who is signed in, and the way out. */
 @Composable
-fun BottomBar(user: User, metrics: Metrics?, onRefresh: () -> Unit, onLogout: () -> Unit) {
+fun BottomBar(
+    user: User,
+    metrics: Metrics?,
+    onCheckUpdate: () -> Unit,
+    onRefresh: () -> Unit,
+    onLogout: () -> Unit,
+) {
     val wide = isWideWindow()
     Column(
         modifier = Modifier
@@ -58,6 +64,7 @@ fun BottomBar(user: User, metrics: Metrics?, onRefresh: () -> Unit, onLogout: ()
                 )
             }
             if (wide && metrics != null) Usage(metrics, Modifier.weight(3f))
+            LdrIconButton(R.drawable.ic_download, stringResource(R.string.update_check), onCheckUpdate)
             LdrIconButton(R.drawable.ic_refresh_cw, stringResource(R.string.action_refresh), onRefresh)
             LdrIconButton(R.drawable.ic_log_out, stringResource(R.string.action_logout), onLogout)
         }

@@ -89,6 +89,7 @@ fun InstancesScreen(
     filter: InstanceFilter,
     onFilter: (InstanceFilter) -> Unit,
     onOpenRemote: (Instance) -> Unit,
+    onCheckUpdate: () -> Unit,
     onSessionExpired: () -> Unit,
     onLoggedOut: () -> Unit,
 ) {
@@ -240,6 +241,7 @@ fun InstancesScreen(
         BottomBar(
             user = user,
             metrics = metrics,
+            onCheckUpdate = onCheckUpdate,
             onRefresh = { scope.launch { refreshOnce() } },
             onLogout = {
                 scope.launch {
